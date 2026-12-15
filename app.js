@@ -11,6 +11,7 @@ const CONFIG = {
   mapsUrl: 'https://maps.app.goo.gl/4RErCca4poktkPVJ7',
   wazeUrl: 'https://waze.com/ul?q=' + encodeURIComponent('Balneario Agua Azul, San Agustín del Maíz, Michoacán') + '&navigate=yes',
   restauranteUrl: 'https://maps.app.goo.gl/HXxQTi4LpJdNtAz6A',
+  spotifyUrl: 'https://open.spotify.com/playlist/3qYgsZdPOzM5g93Qz8uiuT?si=0NqKSjj0ScGfcdiFI6nqkg&utm_source=copy-link&pt=0e7b1a883ecf65eb8151e136553ca5bd&pi=6GxJGe5NSjK-X&sci=spotify%3Acard-config%3A0fmt8db0NgTUjEkk8JehXs',   // link de "Invitar colaboradores" (15 dic 2026; vence en 7 días)
   limiteISO: '2026-12-26T23:59:59-06:00',
   whatsapp: '5214451220461', telTexto: '445 122 0461',
   sheetsUrl: 'https://script.google.com/macros/s/AKfycbxtaPM2zrth-2oSeHQ2aKlQV-GEGmQi2Hd8YtgbvTbUXr0ZCZ0o9Owe2jZYALmuQN5uaQ/exec',
@@ -92,6 +93,7 @@ set('#btnCal', (a) => { a.href = 'https://calendar.google.com/calendar/render?ac
 set('#btnMaps', (a) => { a.href = CONFIG.mapsUrl; });
 set('#btnWaze', (a) => { a.href = CONFIG.wazeUrl; });
 set('#btnRest', (a) => { a.href = CONFIG.restauranteUrl; });
+if (CONFIG.spotifyUrl) { set('#btnSpotify', (a) => { a.href = CONFIG.spotifyUrl; }); set('#cPlaylist', (e) => { e.hidden = false; }); }
 set('#btnWa', (a) => { a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('¡Hola! Tengo una duda sobre el cumpleaños de ' + CONFIG.nombre + '.'); });
 $$('.js-tel').forEach((e) => { e.textContent = CONFIG.telTexto; });
 

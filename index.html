@@ -31,7 +31,9 @@ html.bloq,html.bloq body{overflow:hidden;height:100%;overscroll-behavior:none}
 h1,h2,h3{margin:0;font-weight:400;line-height:1.05;text-wrap:balance}
 .wrap{max-width:600px;margin:0 auto;padding:0 22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px 'Josefin Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0}
-.btn-prim{background:var(--acento);color:#fff}.btn-sec{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta)}
+.btn-prim{background:var(--acento);color:#fff}.btn-spot{background:#1ed760;color:#121212;gap:10px;text-transform:none;letter-spacing:.02em;font-size:16px}
+.playlist{text-align:center}.pl-txt{margin:0 0 12px;font-weight:600}.pl-nota{margin:8px 0 0;font-size:13px;color:var(--tinta2)}
+.btn-sec{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta)}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,.print:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
 .op:has(input:checked){background:var(--acento);color:#fff;border-color:var(--acento)}
 .recorte{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;line-height:1}
@@ -250,7 +252,7 @@ footer .firma{margin:22px 0 0;font:italic 500 26px 'Cormorant Garamond',serif;co
     <label class="op"><input type="radio" name="acompana" value="Voy con alguien más"> Voy con alguien más</label>
   </div></fieldset>
   <div class="campo" id="cAcomp" hidden><label for="acomp">¿Quién te acompaña?</label><input type="text" id="acomp" name="acompanante"></div>
-  <div class="campo"><label for="cancion">¿Qué canción no puede faltar? (opcional)</label><input type="text" id="cancion" name="cancion"></div>
+  <div class="campo playlist" id="cPlaylist" hidden><p class="pl-txt">¿Qué canción no puede faltar? Agrégala a la playlist de la fiesta.</p><a class="btn btn-spot" id="btnSpotify" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 18.5a2.5 2.5 0 1 1-1.5-2.3V5.6l11-2.1v12.4a2.5 2.5 0 1 1-1.5-2.3V8.1L9 9.6z"/></svg>Agregar canción en Spotify</a><p class="pl-nota">Se abre en la app de Spotify.</p></div>
   <div class="campo"><label for="msg">Unas palabras para Wen (opcional)</label><textarea id="msg" name="mensaje"></textarea></div>
   <p class="err" id="err" role="alert"></p>
   <button class="btn btn-prim" id="enviar" type="submit">Enviar confirmación</button>
@@ -268,7 +270,7 @@ footer .firma{margin:22px 0 0;font:italic 500 26px 'Cormorant Garamond',serif;co
 <script>window.MUSICA = 'musica/cancion.mp3';</script>
 
 <div id="visor" role="dialog" aria-label="Foto ampliada"><img id="visorImg" alt=""><p id="visorTxt"></p></div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script>
 {
 const MARCAS = ['miradas.', 'sola.', 'cola.', 'Brillante', 'viene.'];
