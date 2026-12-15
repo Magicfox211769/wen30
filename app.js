@@ -24,7 +24,7 @@ const set = (sel, fn) => { const e = $(sel); if (e) fn(e); };
 let invitado = '';
 try { invitado = (new URLSearchParams(location.search).get('para') || '').trim().slice(0, 60); } catch (e) {}
 if (invitado) {
-  set('#saludo', (e) => { e.textContent = (e.dataset.pre || '¡') + invitado + (e.dataset.post || ', te unes a la tripulación!'); });
+  set('#saludo', (e) => { e.textContent = (e.dataset.pre || '¡') + invitado + (e.dataset.post || ', estás invitado.'); });
   set('#nombre', (e) => { e.value = invitado; });
 }
 
@@ -100,13 +100,13 @@ if (form) {
       mensaje: form.mensaje.value.trim(), link: invitado, fecha: new Date().toLocaleString('es-MX')
     };
     if (!datos.nombre) { err.textContent = 'Escribe tu nombre, marinero.'; return; }
-    if (!datos.asistencia) { err.textContent = 'Cuéntanos si zarpas con nosotros.'; return; }
+    if (!datos.asistencia) { err.textContent = 'Cuéntanos si podrás acompañarnos.'; return; }
     if (datos.asistencia !== 'No podré ir' && !datos.acompana) { err.textContent = 'Dinos si alguien te acompaña.'; return; }
     const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
     try {
       if (CONFIG.sheetsUrl) await fetch(CONFIG.sheetsUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) });
       const si = datos.asistencia !== 'No podré ir';
-      gracias(si ? '¡Bienvenido a bordo!' : '¡Te extrañaremos!', si ? 'Tu lugar en el barco está apartado. Nos vemos el 2 de enero.' : 'Gracias por avisar. Brindaremos por ti.');
+      gracias(si ? '¡Qué alegría!' : '¡Te extrañaremos!', si ? 'Ya te contamos. Nos vemos el 2 de enero en Agua Azul.' : 'Gracias por avisar. Brindaremos por ti.');
       if (!CONFIG.sheetsUrl) $('#gTxt').insertAdjacentHTML('beforeend', '<br><small>(Modo prueba: aún no se guarda en Google Sheets)</small>');
     } catch (e) { err.textContent = 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.'; b.disabled = false; b.textContent = 'Enviar confirmación'; }
   });
