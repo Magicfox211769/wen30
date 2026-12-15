@@ -15,6 +15,9 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7c9d6">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="icono-64.png">
+<link rel="apple-touch-icon" href="icono-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bungee&family=Anton&family=Playfair+Display:ital,wght@0,700;1,500&family=Courier+Prime:wght@700&family=Fredoka:wght@700&family=Josefin+Sans:wght@300;400;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap">
 <style>
 /* VOICE: divertida, femenina y con estilo; fiesta de adultos, nada infantil.
@@ -241,6 +244,7 @@ footer .firma{margin:22px 0 0;font:italic 500 26px 'Cormorant Garamond',serif;co
   <p class="lim" id="rsvpLim">Por favor confirma antes del 26 de diciembre.</p>
 
 <form id="form" novalidate>
+  <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>No llenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
   <div class="campo"><label for="nombre">Tu nombre</label><input type="text" id="nombre" name="nombre" autocomplete="name" required></div>
   <fieldset><legend>¿Nos acompañas?</legend><div class="opciones">
     <label class="op"><input type="radio" name="asistencia" value="Sí, ahí estaré"> Sí, ahí estaré</label>
@@ -270,7 +274,7 @@ footer .firma{margin:22px 0 0;font:italic 500 26px 'Cormorant Garamond',serif;co
 <script>window.MUSICA = 'musica/cancion.mp3';</script>
 
 <div id="visor" role="dialog" aria-label="Foto ampliada"><img id="visorImg" alt=""><p id="visorTxt"></p></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script>
 {
 const MARCAS = ['miradas.', 'sola.', 'cola.', 'Brillante', 'viene.'];

@@ -160,7 +160,7 @@ if (form) {
       acompana: form.asistencia.value === 'No podré ir' ? '' : form.acompana.value,
       acompanante: $('#cAcomp').hidden ? '' : form.acompanante.value.trim(),
       cancion: form.cancion ? form.cancion.value.trim() : '',
-      mensaje: form.mensaje.value.trim(), link: invitado, fecha: new Date().toLocaleString('es-MX')
+      mensaje: form.mensaje.value.trim(), web: form.web ? form.web.value : '', link: invitado, fecha: new Date().toLocaleString('es-MX')
     };
     if (!datos.nombre) { err.textContent = 'Escribe tu nombre, por favor.'; return; }
     if (!datos.asistencia) { err.textContent = 'Cuéntanos si podrás acompañarnos.'; return; }

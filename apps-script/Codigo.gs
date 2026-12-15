@@ -10,16 +10,27 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const d = JSON.parse(e.postData.contents || '{}');
+    let d;
+    try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return resp_(false); }
+    // Filtros contra envíos falsos o automáticos
+    const ASIST = ['Sí, ahí estaré', 'No podré ir'];
+    if (d.web) return resp_(true);                       // campo trampa: solo lo llenan los bots
+    if (!String(d.nombre || '').trim()) return resp_(false);
+    if (ASIST.indexOf(d.asistencia) === -1) return resp_(false);
     const hoja = obtenerHoja_();
+    if (hoja.getLastRow() > 1000) return resp_(false);   // tope de seguridad
     hoja.appendRow([
       new Date(), limpiar_(d.nombre), limpiar_(d.asistencia), limpiar_(d.acompana),
       limpiar_(d.acompanante), limpiar_(d.cancion), limpiar_(d.mensaje), limpiar_(d.link)
     ]);
-    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    return resp_(true);
   } finally {
     lock.releaseLock();
   }
+}
+
+function resp_(ok) {
+  return ContentService.createTextOutput(JSON.stringify({ ok: ok })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doGet() {
