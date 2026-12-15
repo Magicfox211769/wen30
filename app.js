@@ -13,7 +13,7 @@ const CONFIG = {
   restauranteUrl: 'https://maps.app.goo.gl/HXxQTi4LpJdNtAz6A',
   limiteISO: '2026-12-26T23:59:59-06:00',
   whatsapp: '5214451220461', telTexto: '445 122 0461',
-  sheetsUrl: '',                                  // [PENDIENTE] URL del Apps Script
+  sheetsUrl: 'https://script.google.com/macros/s/AKfycbxtaPM2zrth-2oSeHQ2aKlQV-GEGmQi2Hd8YtgbvTbUXr0ZCZ0o9Owe2jZYALmuQN5uaQ/exec',
   musica: window.MUSICA || ''                     // canción de fondo (la define cada página)
 };
 const $ = (s) => document.querySelector(s);
