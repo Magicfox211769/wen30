@@ -23,9 +23,41 @@ const set = (sel, fn) => { const e = $(sel); if (e) fn(e); };
 // Saludo personalizado: ...?para=Ana%20y%20Luis
 let invitado = '';
 try { invitado = (new URLSearchParams(location.search).get('para') || '').trim().slice(0, 60); } catch (e) {}
+// Plural automático: "Familia ...", "Los ...", "Ana y Luis"
+const plural = /^(familia|fam\.?|los|las)\s/i.test(invitado) || /\s(y|e)\s/i.test(invitado);
+if (invitado && plural) {
+  const cambios = [
+    ['queremos que estés ahí', 'queremos que estén ahí'],
+    ['Trae lo tuyo', 'Traigan lo suyo'],
+    ['Lo que te haga brindar', 'Lo que les haga brindar'],
+    ['si puedes, trae algo', 'si pueden, traigan algo'],
+    ['¿Nos acompañas?', '¿Nos acompañan?'],
+    ['¿Alguien te acompaña?', '¿Cuántos vienen?'],
+    ['¿Quién te acompaña?', '¿Quiénes vienen?'],
+    ['Tu nombre', 'Nombre de quien confirma'],
+    ['Voy sola/o', 'Solo yo'],
+    ['Voy en pareja', 'Somos 2'],
+    ['Voy con alguien más', 'Somos más de 2']
+  ];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let t;
+  while ((t = w.nextNode())) {
+    let v = t.nodeValue;
+    cambios.forEach(([de, a]) => { if (v.includes(de)) v = v.split(de).join(a); });
+    if (v !== t.nodeValue) t.nodeValue = v;
+  }
+  // "tienes" -> "tienen" en las letras recortadas de la portada
+  set('#portada .top .recorte', (r) => {
+    const letras = r.querySelector('.pal');
+    const ult = letras && letras.lastElementChild;
+    if (ult && ult.textContent === 's') ult.textContent = 'n';
+    r.setAttribute('aria-label', 'tienen una invitación');
+  });
+}
 if (invitado) {
-  set('#saludo', (e) => { e.textContent = (e.dataset.pre || '¡') + invitado + (e.dataset.post || ', estás invitado.'); });
-  set('#nombre', (e) => { e.value = invitado; });
+  set('#saludo', (e) => { e.textContent = invitado + (plural ? ', los esperamos.' : ', te esperamos.'); });
+  if (!plural) set('#nombre', (e) => { e.value = invitado; });
+  set('#paraPortada', (e) => { e.textContent = invitado + ','; e.hidden = false; });
 }
 
 // Enlaces del evento
@@ -85,11 +117,12 @@ $$('.rev').forEach((el) => obs.observe(el));
 const form = $('#form');
 if (form) {
   const err = $('#err');
-  const gracias = (tit, txt) => { form.hidden = true; $('#gracias').hidden = false; $('#gTit').textContent = tit; $('#gTxt').textContent = txt; };
+  const gracias = (tit, txt) => { form.hidden = true; ['#rsvpTit', '#rsvpLim'].forEach((q) => { const e = $(q); if (e) e.hidden = true; }); $('#gracias').hidden = false; $('#gTit').textContent = tit; $('#gTxt').textContent = txt; };
   if (new Date() > new Date(CONFIG.limiteISO)) gracias('Confirmaciones cerradas', 'Si aún quieres venir, escríbenos por WhatsApp.');
   form.addEventListener('change', () => {
-    const va = form.asistencia.value !== 'No podré ir';
+    const va = form.asistencia.value === 'Sí, ahí estaré';
     $('#fsCon').hidden = !va;
+    if (!va) form.querySelectorAll('input[name=acompana]').forEach((r) => { r.checked = false; });
     $('#cAcomp').hidden = !(va && form.acompana.value && form.acompana.value !== 'Voy sola/o');
   });
   form.addEventListener('submit', async (ev) => {
@@ -101,14 +134,14 @@ if (form) {
       cancion: form.cancion ? form.cancion.value.trim() : '',
       mensaje: form.mensaje.value.trim(), link: invitado, fecha: new Date().toLocaleString('es-MX')
     };
-    if (!datos.nombre) { err.textContent = 'Escribe tu nombre, marinero.'; return; }
+    if (!datos.nombre) { err.textContent = 'Escribe tu nombre, por favor.'; return; }
     if (!datos.asistencia) { err.textContent = 'Cuéntanos si podrás acompañarnos.'; return; }
     if (datos.asistencia !== 'No podré ir' && !datos.acompana) { err.textContent = 'Dinos si alguien te acompaña.'; return; }
     const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
     try {
       if (CONFIG.sheetsUrl) await fetch(CONFIG.sheetsUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) });
       const si = datos.asistencia !== 'No podré ir';
-      gracias(si ? '¡Qué alegría!' : '¡Te extrañaremos!', si ? 'Ya te contamos. Nos vemos el 2 de enero en Agua Azul.' : 'Gracias por avisar. Brindaremos por ti.');
+      gracias(si ? '¡Qué alegría!' : '¡Te extrañaremos!', si ? (plural ? 'Ya quedó su confirmación.' : 'Ya quedó tu confirmación.')+' Nos vemos el 2 de enero en Agua Azul.' : (plural ? 'Gracias por avisar. Brindaremos por ustedes.' : 'Gracias por avisar. Brindaremos por ti.'));
       if (!CONFIG.sheetsUrl) $('#gTxt').insertAdjacentHTML('beforeend', '<br><small>(Modo prueba: aún no se guarda en Google Sheets)</small>');
     } catch (e) { err.textContent = 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.'; b.disabled = false; b.textContent = 'Enviar confirmación'; }
   });
