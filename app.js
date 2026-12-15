@@ -57,7 +57,33 @@ if (invitado && plural) {
 if (invitado) {
   set('#saludo', (e) => { e.textContent = invitado + (plural ? ', los esperamos.' : ', te esperamos.'); });
   if (!plural) set('#nombre', (e) => { e.value = invitado; });
-  set('#paraPortada', (e) => { e.textContent = invitado + ','; e.hidden = false; });
+  set('#paraPortada', (e) => {
+    // Nombre en letras recortadas, como el resto del collage
+    const estilos = [
+      ["'Abril Fatface',serif", '#f7c9d6', '#1e1b18', -4], ['Bungee,sans-serif', '#1e1b18', '#fff', 3],
+      ["'Playfair Display',serif", '#fff', '#c2386f', -2], ["'Courier Prime',monospace", '#f2e0a8', '#1e1b18', 4],
+      ['Anton,sans-serif', '#e0457b', '#fff', -3], ["'Abril Fatface',serif", '#cfe3e0', '#1e1b18', 2],
+      ['Bungee,sans-serif', '#fff', '#e0457b', -5], ["'Playfair Display',serif", '#f5b7a3', '#1e1b18', 3]
+    ];
+    const palabras = (invitado + ',').split(/\s+/).filter(Boolean);
+    const larga = Math.max(...palabras.map((p) => p.length));
+    const fs = Math.max(18, Math.min(34, Math.floor((Math.min(window.innerWidth, 520) * 0.86 / larga - 12) / 0.72)));
+    const caja = document.createElement('span');
+    caja.className = 'recorte'; caja.setAttribute('role', 'text'); caja.setAttribute('aria-label', invitado + ',');
+    let k = 0;
+    palabras.forEach((p) => {
+      const pal = document.createElement('span'); pal.className = 'pal';
+      [...p].forEach((ch) => {
+        const [f, bg, c, r] = estilos[(k * 5 + 3) % estilos.length];
+        const l = document.createElement('span'); l.className = 'rl';
+        l.textContent = (k % 4 === 1 && /[a-záéíóúñ]/.test(ch)) ? ch.toUpperCase() : ch;
+        l.style.cssText = `font-family:${f};background:${bg};color:${c};--r:${r}deg;font-size:${fs}px`;
+        pal.appendChild(l); k++;
+      });
+      caja.appendChild(pal);
+    });
+    e.textContent = ''; e.appendChild(caja); e.hidden = false;
+  });
 }
 
 // Enlaces del evento
