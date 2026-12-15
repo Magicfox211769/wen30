@@ -1,7 +1,8 @@
 /**
  * Recibe las confirmaciones de la invitación y las guarda en la hoja "Confirmaciones".
- * Pégalo en Extensiones > Apps Script de tu hoja de Google y publícalo como aplicación web.
+ * Funciona aunque el proyecto de Apps Script no esté vinculado a la hoja: la abre por su ID.
  */
+const ID_HOJA = '1rUNrSr8xNNsopSJRAj6kELFrsTKq42sB-9WbwJrQBPw';
 const HOJA = 'Confirmaciones';
 const COLUMNAS = ['Fecha', 'Nombre', 'Asistencia', '¿Va con alguien?', 'Acompañante', 'Canción', 'Mensaje para Wen', 'Link usado'];
 
@@ -26,7 +27,7 @@ function doGet() {
 }
 
 function obtenerHoja_() {
-  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const libro = SpreadsheetApp.openById(ID_HOJA);
   let hoja = libro.getSheetByName(HOJA);
   if (!hoja) hoja = libro.insertSheet(HOJA);
   if (hoja.getLastRow() === 0) {
