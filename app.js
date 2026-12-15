@@ -53,6 +53,8 @@ const btnM = $('#musica');
 const suave = () => { audio.volume = 0; const t = setInterval(() => { audio.volume = Math.min(1, audio.volume + .05); if (audio.volume >= 1) clearInterval(t); }, 90); };
 set('#cavar', (b) => b.addEventListener('click', () => {
   $('#portada').classList.add('fuera');
+  window.scrollTo(0, 0);
+  document.documentElement.classList.remove('bloq');
   document.body.classList.add('abierta');
   if (CONFIG.musica) {
     audio.play().then(suave).catch(() => { if (btnM) { btnM.classList.add('pausa'); btnM.setAttribute('aria-label', 'Reproducir música'); } });
