@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Generador de links · Wen 30</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Josefin+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f3ede3;color:#1e1b18;font:17px/1.5 'Josefin Sans',system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:34px 20px 60px}
+h1{margin:0;font:700 40px/1 Fredoka,sans-serif;color:#e0457b}
+p.sub{margin:8px 0 24px;color:#5d5450}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input,textarea{width:100%;font:16px 'Josefin Sans',sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid #d9cdbd;background:#fffaf4}
+textarea{min-height:110px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:0;font:600 15px 'Josefin Sans',sans-serif;cursor:pointer;text-decoration:none}
+.prim{background:#e0457b;color:#fff}.sec{background:#fff;color:#1e1b18;border:1.5px solid #1e1b18}
+.lista{margin-top:26px;display:grid;gap:12px}
+.item{background:#fffdf8;border-radius:12px;padding:14px;box-shadow:0 6px 16px rgba(60,40,20,.1)}
+.item b{display:block}.item code{display:block;margin:6px 0 10px;font-size:13px;overflow-wrap:anywhere;color:#5d5450}
+.item .acc{display:flex;flex-wrap:wrap;gap:8px}
+small{color:#5d5450}
+</style>
+</head>
+<body><main>
+<h1>Links con nombre</h1>
+<p class="sub">Escribe un invitado por línea (por ejemplo "Ana y Luis"). Cada uno recibe su link y un mensaje listo para WhatsApp.</p>
+<label for="base">Dirección de la invitación</label>
+<input id="base" type="url">
+<small>Se llena sola con la dirección de esta página. Cámbiala si usas otra.</small>
+<label for="nombres">Invitados</label>
+<textarea id="nombres" placeholder="Ana y Luis&#10;Familia Pérez&#10;Caro"></textarea>
+<label for="msj">Mensaje para WhatsApp</label>
+<textarea id="msj">¡Hola, {nombre}! Wen cumple 30 y queremos celebrarlo contigo 🎈 Aquí está tu invitación: {link}</textarea>
+<p style="margin:16px 0 0"><button class="btn prim" id="crear">Crear links</button></p>
+<div class="lista" id="lista"></div>
+</main>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const base = $('#base');
+try { base.value = (localStorage.getItem('wen30-base') || location.href.replace(/generador\.html.*$/, '')); } catch (e) { base.value = location.href.replace(/generador\.html.*$/, ''); }
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+$('#crear').addEventListener('click', () => {
+  try { localStorage.setItem('wen30-base', base.value); } catch (e) {}
+  const b = base.value.trim().replace(/\?.*$/, '');
+  const nombres = $('#nombres').value.split('\n').map((s) => s.trim()).filter(Boolean);
+  $('#lista').innerHTML = nombres.map((n, i) => {
+    const link = b + '?para=' + encodeURIComponent(n);
+    const texto = $('#msj').value.replace('{nombre}', n).replace('{link}', link);
+    return '<div class="item"><b>' + esc(n) + '</b><code>' + esc(link) + '</code><div class="acc">' +
+      '<a class="btn prim" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(texto) + '">Enviar por WhatsApp</a>' +
+      '<button class="btn sec" data-copiar="' + i + '">Copiar link</button></div></div>';
+  }).join('');
+  document.querySelectorAll('[data-copiar]').forEach((btn) => btn.addEventListener('click', async () => {
+    const link = b + '?para=' + encodeURIComponent(nombres[+btn.dataset.copiar]);
+    try { await navigator.clipboard.writeText(link); btn.textContent = '¡Copiado!'; } catch (e) { btn.textContent = 'Copia el link de arriba'; }
+  }));
+});
+}
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wen 30//Invitacion//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wen30-20270102@invitacion
+DTSTAMP:20261215T120000Z
+DTSTART:20270102T180000Z
+DTEND:20270103T020000Z
+SUMMARY:Cumpleaños 30 de Wen
+LOCATION:Balneario Agua Azul\, Copándaro de Galeana 15\, 58872 San Agustín del Maíz\, Mich.
+DESCRIPTION:Lleva traje de baño\, toalla y tus bebidas. Mapa: https://maps.app.goo.gl/4RErCca4poktkPVJ7
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana es el cumpleaños de Wen
+END:VALARM
+END:VEVENT
+END:VCALENDAR
