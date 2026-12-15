@@ -49,7 +49,7 @@ h1,h2,h3{margin:0;font-weight:400;line-height:1.05;text-wrap:balance}
 .campo{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
 .campo>label,legend{font-weight:700}
 fieldset{border:0;padding:0;margin:0 0 18px}
-input[type=text],textarea{width:100%;font:16px inherit;font-family:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--linea);background:var(--campo);color:var(--tinta)}
+input[type=text],input[type=number],textarea{width:100%;box-sizing:border-box;font:16px inherit;font-family:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--linea);background:var(--campo);color:var(--tinta)}
 textarea{min-height:96px;resize:vertical}
 .opciones{display:grid;gap:8px;margin-top:8px}
 .op{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1.5px solid var(--linea);border-radius:10px;background:var(--campo);cursor:pointer}
@@ -185,7 +185,7 @@ textarea{min-height:96px;resize:vertical}
 .rsvp-sec .caja{background:#fffdf8;padding:30px 20px;box-shadow:0 14px 30px rgba(60,40,20,.14)}
 .rsvp-sec h2{text-align:center;font:italic 500 clamp(36px,10vw,50px)/1.05 'Cormorant Garamond',serif;margin-top:14px}
 .rsvp-sec .lim{text-align:center;color:var(--acento);font-weight:600;margin:10px 0 24px}
-input[type=text],textarea,.op{border-radius:10px}
+input[type=text],input[type=number],textarea,.op{border-radius:10px}
 footer{text-align:center;padding:50px 0 100px}
 footer .firma{margin:22px auto 0;padding-bottom:84px;max-width:22em;font:italic 500 24px/1.35 'Cormorant Garamond',serif;color:var(--acento)}
 #carga{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--fondo);transition:opacity .6s,visibility .6s}
@@ -255,6 +255,7 @@ footer .firma{margin:22px auto 0;padding-bottom:84px;max-width:22em;font:italic 
     <label class="op"><input type="radio" name="acompana" value="Voy en pareja"> Voy en pareja</label>
     <label class="op"><input type="radio" name="acompana" value="Voy con alguien más"> Voy con alguien más</label>
   </div></fieldset>
+  <div class="campo" id="cPersonas" hidden><label for="personas">¿Cuántas personas vienen en total? (contándote)</label><input type="number" id="personas" name="personas" min="1" max="30" inputmode="numeric" placeholder="Ej. 4"></div>
   <div class="campo" id="cAcomp" hidden><label for="acomp">¿Quién te acompaña?</label><input type="text" id="acomp" name="acompanante"></div>
   <div class="campo playlist" id="cPlaylist" hidden><p class="pl-txt">¿Qué canción no puede faltar? Agrégala a la playlist de la fiesta.</p><a class="btn btn-spot" id="btnSpotify" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 18.5a2.5 2.5 0 1 1-1.5-2.3V5.6l11-2.1v12.4a2.5 2.5 0 1 1-1.5-2.3V8.1L9 9.6z"/></svg>Agregar canción en Spotify</a><p class="pl-nota">Se abre en la app de Spotify.</p></div>
   <div class="campo"><label for="msg">Unas palabras para Wen (opcional)</label><textarea id="msg" name="mensaje"></textarea></div>
@@ -274,7 +275,7 @@ footer .firma{margin:22px auto 0;padding-bottom:84px;max-width:22em;font:italic 
 <script>window.MUSICA = 'musica/cancion.mp3';</script>
 
 <div id="visor" role="dialog" aria-label="Foto ampliada"><img id="visorImg" alt=""><p id="visorTxt"></p></div>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 <script>
 {
 const MARCAS = ['miradas.', 'sola.', 'cola.', 'Brillante', 'viene.'];

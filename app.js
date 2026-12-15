@@ -34,8 +34,10 @@ if (invitado && plural) {
     ['si puedes, trae algo', 'si pueden, traigan algo'],
     ['¿Nos acompañas?', '¿Nos acompañan?'],
     ['¿Alguien te acompaña?', '¿Cuántos vienen?'],
-    ['¿Quién te acompaña?', '¿Quiénes vienen?'],
+    ['¿Quién te acompaña?', '¿Quiénes vienen? (opcional)'],
     ['Tu nombre', 'Nombre de quien confirma'],
+    ['Sí, ahí estaré', 'Sí, ahí estaremos'],
+    ['No podré ir', 'No podremos ir'],
     ['Voy sola/o', 'Solo yo'],
     ['Voy en pareja', 'Somos 2'],
     ['Voy con alguien más', 'Somos más de 2']
@@ -147,8 +149,17 @@ if (form) {
   const err = $('#err');
   const gracias = (tit, txt) => { form.hidden = true; ['#rsvpTit', '#rsvpLim'].forEach((q) => { const e = $(q); if (e) e.hidden = true; }); $('#gracias').hidden = false; $('#gTit').textContent = tit; $('#gTxt').textContent = txt; };
   if (new Date() > new Date(CONFIG.limiteISO)) gracias('Confirmaciones cerradas', 'Si aún quieres venir, escríbenos por WhatsApp.');
+  const acompPorNumero_ = (v) => { const n = parseInt(v, 10) || 0; return n <= 0 ? '' : n === 1 ? 'Voy sola/o' : n === 2 ? 'Voy en pareja' : 'Voy con alguien más'; };
+  form.addEventListener('input', (ev) => { if (ev.target.name === 'personas') form.dispatchEvent(new Event('change')); });
   form.addEventListener('change', () => {
     const va = form.asistencia.value === 'Sí, ahí estaré';
+    if (plural) {
+      // Familias: número exacto de personas en lugar de las opciones
+      $('#fsCon').hidden = true;
+      $('#cPersonas').hidden = !va;
+      $('#cAcomp').hidden = !(va && Number(form.personas.value) > 1);
+      return;
+    }
     $('#fsCon').hidden = !va;
     if (!va) form.querySelectorAll('input[name=acompana]').forEach((r) => { r.checked = false; });
     $('#cAcomp').hidden = !(va && form.acompana.value && form.acompana.value !== 'Voy sola/o');
@@ -157,13 +168,18 @@ if (form) {
     ev.preventDefault(); err.textContent = '';
     const datos = {
       nombre: form.nombre.value.trim(), asistencia: form.asistencia.value,
-      acompana: form.asistencia.value === 'No podré ir' ? '' : form.acompana.value,
+      acompana: form.asistencia.value === 'No podré ir' ? '' : (plural ? acompPorNumero_(form.personas.value) : form.acompana.value),
+      personas: form.asistencia.value !== 'Sí, ahí estaré' ? '' : (plural ? String(parseInt(form.personas.value, 10) || '') : ''),
       acompanante: $('#cAcomp').hidden ? '' : form.acompanante.value.trim(),
       cancion: form.cancion ? form.cancion.value.trim() : '',
       mensaje: form.mensaje.value.trim(), web: form.web ? form.web.value : '', link: invitado, fecha: new Date().toLocaleString('es-MX')
     };
     if (!datos.nombre) { err.textContent = 'Escribe tu nombre, por favor.'; return; }
     if (!datos.asistencia) { err.textContent = 'Cuéntanos si podrás acompañarnos.'; return; }
+    if (plural && datos.asistencia === 'Sí, ahí estaré') {
+      const np = parseInt(form.personas.value, 10);
+      if (!(np >= 1 && np <= 30)) { err.textContent = 'Dinos cuántas personas vienen en total.'; return; }
+    }
     if (datos.asistencia !== 'No podré ir' && !datos.acompana) { err.textContent = 'Dinos si alguien te acompaña.'; return; }
     const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
     try {
